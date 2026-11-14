@@ -1,0 +1,21 @@
+experiment_track: faithful_reconstruction
+dataset: fancyzhx/ag_news
+model: distilbert/distilbert-base-uncased
+seed: 42
+train_samples: 1000
+sampling: stratified
+samples_per_class: 250
+max_length: 128
+batch_size: 16
+epochs: 5
+learning_rate: 0.0005
+optimizer: AdamW
+methods:
+  - full_finetuning
+  - lora_qv_r8_alpha16
+  - ia3
+  - layernorm_head
+notes:
+  - Save selected row indices and dataset fingerprint.
+  - Validation protocol must be documented before running.
+  - Test split remains untouched.

@@ -1,0 +1,5 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite the associated reproduction study once it is published."
+title: "PEFT for Low-Resource Text Classification: Reproduction and Extensions"
+type: software
+license: MIT

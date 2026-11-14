@@ -1,0 +1,1 @@
+Recommended Colab notebook sequence: 00 environment/data audit; 01 sampling and preprocessing; 02 full fine-tuning; 03 LoRA; 04 IA3; 05 LayerNorm + classifier; 06 genuine ReFT extension; 07 evaluation and plots. Save checkpoints/logs to Drive.
