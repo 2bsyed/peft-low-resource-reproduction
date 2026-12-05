@@ -1,15 +1,32 @@
+# Python
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-.env
 .venv/
 venv/
+
+# Secrets
+.env
+.env.*
+secrets.json
+*credentials*
+
+# Raw data and caches
+Dataset/
+Artifacts/
 data/raw/
-data/processed/
+.cache/
+huggingface/
+*.arrow
+
+# Model files and checkpoints
 checkpoints/
+models/
+*.safetensors
+*.bin
 *.pt
 *.pth
-*.bin
-*.safetensors
-results/experiment_logs/*.log
+*.ckpt
+
+# OS files
 .DS_Store

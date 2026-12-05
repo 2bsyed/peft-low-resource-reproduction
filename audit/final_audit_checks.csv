@@ -1,0 +1,176 @@
+check,status,details
+Required file: Artifacts/sampling_manifest.json,PASS,Exists=True
+Required file: Artifacts/training_summary.json,PASS,Exists=True
+Required file: Artifacts/clean_reproduction_v1/training_summary.json,PASS,Exists=True
+Required file: Artifacts/clean_reproduction_v1/official_test_evaluation/evaluation_summary.json,PASS,Exists=True
+Required file: Artifacts/clean_reproduction_v1/official_test_evaluation/clean_official_test_summary.csv,PASS,Exists=True
+Required file: Artifacts/clean_reproduction_v1/reproduction_audit/original_vs_clean_prediction_comparison.csv,PASS,Exists=True
+Raw test CSV: ag_news,PASS,/content/drive/MyDrive/PEFT Reproduction/Dataset/ag-news/ag_news_test.csv
+Training sample CSV: ag_news,PASS,/content/drive/MyDrive/PEFT Reproduction/Artifacts/sampled_data/ag_news_train_1000.csv
+Validation sample CSV: ag_news,PASS,/content/drive/MyDrive/PEFT Reproduction/Artifacts/sampled_data/ag_news_validation_200.csv
+Raw test CSV: amazon_polarity,PASS,/content/drive/MyDrive/PEFT Reproduction/Dataset/amazon-polarity/amazon_polarity_test.csv
+Training sample CSV: amazon_polarity,PASS,/content/drive/MyDrive/PEFT Reproduction/Artifacts/sampled_data/amazon_polarity_train_1000.csv
+Validation sample CSV: amazon_polarity,PASS,/content/drive/MyDrive/PEFT Reproduction/Artifacts/sampled_data/amazon_polarity_validation_200.csv
+Sampling provenance: ag_news/train,PASS,Rows=1000
+Sampling provenance: ag_news/validation,PASS,Rows=200
+Sampling provenance: amazon_polarity/train,PASS,Rows=1000
+Sampling provenance: amazon_polarity/validation,PASS,Rows=200
+Sampling manifest root structure,PASS,Dataset entries inspected
+Tokenized dataset reload: ag_news,PASS,"{'train': True, 'validation': True, 'test': True}"
+Tokenized dataset reload: amazon_polarity,PASS,"{'train': True, 'validation': True, 'test': True}"
+Training summary consistency: ag_news/full,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: ag_news/lora,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: ag_news/ia3,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: ag_news/layernorm_head,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: amazon_polarity/full,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: amazon_polarity/lora,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: amazon_polarity/ia3,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training summary consistency: amazon_polarity/layernorm_head,PASS,"{'best_epoch': True, 'best_validation_macro_f1': True, 'best_validation_accuracy': True, 'trainable_parameters': True}"
+Training artifacts: original/ag_news/full,PASS,Required files=True; weight files=1
+Completion marker: original/ag_news/full,PASS,COMPLETED
+Run configuration: original/ag_news/full,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/ag_news/full,PASS,Epoch records=5
+Selected checkpoint metadata: original/ag_news/full,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/ag_news/lora,PASS,Required files=True; weight files=1
+Completion marker: original/ag_news/lora,PASS,COMPLETED
+Run configuration: original/ag_news/lora,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/ag_news/lora,PASS,Epoch records=5
+Selected checkpoint metadata: original/ag_news/lora,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/ag_news/ia3,PASS,Required files=True; weight files=1
+Completion marker: original/ag_news/ia3,PASS,COMPLETED
+Run configuration: original/ag_news/ia3,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/ag_news/ia3,PASS,Epoch records=5
+Selected checkpoint metadata: original/ag_news/ia3,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/ag_news/layernorm_head,PASS,Required files=True; weight files=1
+Completion marker: original/ag_news/layernorm_head,PASS,COMPLETED
+Run configuration: original/ag_news/layernorm_head,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/ag_news/layernorm_head,PASS,Epoch records=5
+Selected checkpoint metadata: original/ag_news/layernorm_head,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/amazon_polarity/full,PASS,Required files=True; weight files=1
+Completion marker: original/amazon_polarity/full,PASS,COMPLETED
+Run configuration: original/amazon_polarity/full,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/amazon_polarity/full,PASS,Epoch records=5
+Selected checkpoint metadata: original/amazon_polarity/full,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/amazon_polarity/lora,PASS,Required files=True; weight files=1
+Completion marker: original/amazon_polarity/lora,PASS,COMPLETED
+Run configuration: original/amazon_polarity/lora,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/amazon_polarity/lora,PASS,Epoch records=5
+Selected checkpoint metadata: original/amazon_polarity/lora,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/amazon_polarity/ia3,PASS,Required files=True; weight files=1
+Completion marker: original/amazon_polarity/ia3,PASS,COMPLETED
+Run configuration: original/amazon_polarity/ia3,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/amazon_polarity/ia3,PASS,Epoch records=5
+Selected checkpoint metadata: original/amazon_polarity/ia3,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: original/amazon_polarity/layernorm_head,PASS,Required files=True; weight files=1
+Completion marker: original/amazon_polarity/layernorm_head,PASS,COMPLETED
+Run configuration: original/amazon_polarity/layernorm_head,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: original/amazon_polarity/layernorm_head,PASS,Epoch records=5
+Selected checkpoint metadata: original/amazon_polarity/layernorm_head,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/ag_news/full,PASS,Required files=True; weight files=1
+Completion marker: clean/ag_news/full,PASS,COMPLETED
+Run configuration: clean/ag_news/full,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/ag_news/full,PASS,Epoch records=5
+Selected checkpoint metadata: clean/ag_news/full,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/ag_news/lora,PASS,Required files=True; weight files=1
+Completion marker: clean/ag_news/lora,PASS,COMPLETED
+Run configuration: clean/ag_news/lora,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/ag_news/lora,PASS,Epoch records=5
+Selected checkpoint metadata: clean/ag_news/lora,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/ag_news/ia3,PASS,Required files=True; weight files=1
+Completion marker: clean/ag_news/ia3,PASS,COMPLETED
+Run configuration: clean/ag_news/ia3,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/ag_news/ia3,PASS,Epoch records=5
+Selected checkpoint metadata: clean/ag_news/ia3,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/ag_news/layernorm_head,PASS,Required files=True; weight files=1
+Completion marker: clean/ag_news/layernorm_head,PASS,COMPLETED
+Run configuration: clean/ag_news/layernorm_head,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/ag_news/layernorm_head,PASS,Epoch records=5
+Selected checkpoint metadata: clean/ag_news/layernorm_head,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/amazon_polarity/full,PASS,Required files=True; weight files=1
+Completion marker: clean/amazon_polarity/full,PASS,COMPLETED
+Run configuration: clean/amazon_polarity/full,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/amazon_polarity/full,PASS,Epoch records=5
+Selected checkpoint metadata: clean/amazon_polarity/full,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/amazon_polarity/lora,PASS,Required files=True; weight files=1
+Completion marker: clean/amazon_polarity/lora,PASS,COMPLETED
+Run configuration: clean/amazon_polarity/lora,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/amazon_polarity/lora,PASS,Epoch records=5
+Selected checkpoint metadata: clean/amazon_polarity/lora,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/amazon_polarity/ia3,PASS,Required files=True; weight files=1
+Completion marker: clean/amazon_polarity/ia3,PASS,COMPLETED
+Run configuration: clean/amazon_polarity/ia3,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/amazon_polarity/ia3,PASS,Epoch records=5
+Selected checkpoint metadata: clean/amazon_polarity/ia3,PASS,best_metrics.json vs COMPLETED.json
+Training artifacts: clean/amazon_polarity/layernorm_head,PASS,Required files=True; weight files=1
+Completion marker: clean/amazon_polarity/layernorm_head,PASS,COMPLETED
+Run configuration: clean/amazon_polarity/layernorm_head,PASS,"{'model_id': 'distilbert/distilbert-base-uncased', 'model_revision': '12040accade4e8a0f71eabdb258fecc2e7e948be', 'seed': 42, 'epochs': 5, 'batch_size': 16, 'learning_rate': 0.0005, 'optimizer': 'AdamW', 'max_length': 128, 'precision': 'FP32'}"
+Training history: clean/amazon_polarity/layernorm_head,PASS,Epoch records=5
+Selected checkpoint metadata: clean/amazon_polarity/layernorm_head,PASS,best_metrics.json vs COMPLETED.json
+Original vs clean run config: ag_news/full,PASS,[]
+Original vs clean deterministic history: ag_news/full,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: ag_news/lora,PASS,[]
+Original vs clean deterministic history: ag_news/lora,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: ag_news/ia3,PASS,[]
+Original vs clean deterministic history: ag_news/ia3,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: ag_news/layernorm_head,PASS,[]
+Original vs clean deterministic history: ag_news/layernorm_head,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: amazon_polarity/full,PASS,[]
+Original vs clean deterministic history: amazon_polarity/full,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: amazon_polarity/lora,PASS,[]
+Original vs clean deterministic history: amazon_polarity/lora,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: amazon_polarity/ia3,PASS,[]
+Original vs clean deterministic history: amazon_polarity/ia3,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Original vs clean run config: amazon_polarity/layernorm_head,PASS,[]
+Original vs clean deterministic history: amazon_polarity/layernorm_head,PASS,"{'train_loss': True, 'validation_loss': True, 'validation_accuracy': True, 'validation_macro_f1': True, 'learning_rate': True}"
+Raw official test CSV integrity: ag_news,PASS,Rows=7600
+Evaluation artifact files: ag_news/full,PASS,Original and clean predictions plus metrics
+Prediction row count: ag_news/full,PASS,Original=7600; Clean=7600
+Prediction source-row alignment: ag_news/full,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: ag_news/full,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: ag_news/full,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: ag_news/full,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Evaluation artifact files: ag_news/lora,PASS,Original and clean predictions plus metrics
+Prediction row count: ag_news/lora,PASS,Original=7600; Clean=7600
+Prediction source-row alignment: ag_news/lora,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: ag_news/lora,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: ag_news/lora,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: ag_news/lora,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Evaluation artifact files: ag_news/ia3,PASS,Original and clean predictions plus metrics
+Prediction row count: ag_news/ia3,PASS,Original=7600; Clean=7600
+Prediction source-row alignment: ag_news/ia3,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: ag_news/ia3,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: ag_news/ia3,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: ag_news/ia3,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Evaluation artifact files: ag_news/layernorm_head,PASS,Original and clean predictions plus metrics
+Prediction row count: ag_news/layernorm_head,PASS,Original=7600; Clean=7600
+Prediction source-row alignment: ag_news/layernorm_head,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: ag_news/layernorm_head,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: ag_news/layernorm_head,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: ag_news/layernorm_head,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Raw official test CSV integrity: amazon_polarity,PASS,Rows=400000
+Evaluation artifact files: amazon_polarity/full,PASS,Original and clean predictions plus metrics
+Prediction row count: amazon_polarity/full,PASS,Original=400000; Clean=400000
+Prediction source-row alignment: amazon_polarity/full,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: amazon_polarity/full,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: amazon_polarity/full,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: amazon_polarity/full,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Evaluation artifact files: amazon_polarity/lora,PASS,Original and clean predictions plus metrics
+Prediction row count: amazon_polarity/lora,PASS,Original=400000; Clean=400000
+Prediction source-row alignment: amazon_polarity/lora,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: amazon_polarity/lora,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: amazon_polarity/lora,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: amazon_polarity/lora,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Evaluation artifact files: amazon_polarity/ia3,PASS,Original and clean predictions plus metrics
+Prediction row count: amazon_polarity/ia3,PASS,Original=400000; Clean=400000
+Prediction source-row alignment: amazon_polarity/ia3,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: amazon_polarity/ia3,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: amazon_polarity/ia3,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: amazon_polarity/ia3,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Evaluation artifact files: amazon_polarity/layernorm_head,PASS,Original and clean predictions plus metrics
+Prediction row count: amazon_polarity/layernorm_head,PASS,Original=400000; Clean=400000
+Prediction source-row alignment: amazon_polarity/layernorm_head,PASS,Both files align to raw test CSV order
+Prediction ground-truth labels: amazon_polarity/layernorm_head,PASS,Both prediction files match raw CSV labels
+Exact prediction equality: amazon_polarity/layernorm_head,PASS,Disagreements=0
+Saved metrics vs recomputed predictions: amazon_polarity/layernorm_head,PASS,"Accuracy, Macro-F1, row count and confusion matrix"
+Previously saved exact reproducibility audit,PASS,"Eight experiments, zero disagreements"
+SHA-256 artifact manifest,PASS,147 files hashed

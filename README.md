@@ -1,93 +1,99 @@
-# PEFT for Low-Resource Text Classification: Reproduction
+# PEFT for Low-Resource Text Classification: Independent Reproduction
 
-A reproducible, resource-constrained study of the 2025 Frontiers in Big Data paper:
+Independent reproduction of the 2025 Frontiers in Big Data study comparing full fine-tuning, LoRA, IA3 and the paper-described LayerNorm selective-tuning method on AG News and Amazon Polarity.
 
-> Nwaiwu, S. N. S. (2025). *Parameter-efficient fine-tuning for low-resource text classification: a comparative study of LoRA, IA³, and ReFT*. Frontiers in Big Data, 8, 1677331. https://doi.org/10.3389/fdata.2025.1677331
+**Author:** Syed Abrar Fiaz  
+**Affiliation:** Independent Researcher, Khulna, Bangladesh  
+**ORCID:** https://orcid.org/0009-0001-2231-3484  
+**Contact:** abrarfiaz12@gmail.com
 
-## Research objective
+## Reference paper
 
-Reconstruct the paper's comparison of full fine-tuning, LoRA, IA³, and the method described by the authors as ReFT on AG News and Amazon Polarity using DistilBERT. Then run clearly separated extensions, including genuine representation-level ReFT/LoReFT.
+Nwaiwu, S. N. S. (2025). *Parameter-efficient fine-tuning for low-resource text classification: a comparative study of LoRA, IA3, and ReFT*. Frontiers in Big Data, 8, 1677331.
 
-## Important terminology and replication caveat
+https://doi.org/10.3389/fdata.2025.1677331
 
-The target article describes its "ReFT" implementation as training the classification head and LayerNorm parameters while freezing the remaining DistilBERT parameters. That is not the representation-intervention method defined in the original ReFT work. In this repository, the faithful reconstruction is therefore named **LayerNorm + classifier tuning (paper-labelled ReFT)**. Genuine ReFT/LoReFT is a separate extension and must not be mixed into the reproduction results.
+## Project status
 
-The article does not provide the exact sampled row indices, code, package lockfile, or a sufficiently detailed validation protocol. Therefore, this project is a **transparent close reproduction**, not a claim of exact replication. All reconstructed choices and generated sample indices must be saved.
+The eight original experiments, eight clean retraining runs, official test evaluations, paired statistical analysis and final artifact audit are complete.
 
-## Primary datasets
+The manuscript is a reproduction study draft. This repository is not a claim of peer-reviewed publication. No DOI has yet been assigned to this reproduction.
+
+## Main results
+
+| Dataset | Method | Accuracy | Macro-F1 |
+|---|---|---:|---:|
+| AG News | Full fine-tuning | 0.777500 | 0.772228 |
+| AG News | LoRA | 0.897368 | 0.897057 |
+| AG News | IA3 | 0.872368 | 0.873324 |
+| AG News | LayerNorm + classifier | 0.888816 | 0.888785 |
+| Amazon Polarity | Full fine-tuning | 0.628552 | 0.577046 |
+| Amazon Polarity | LoRA | 0.908508 | 0.908507 |
+| Amazon Polarity | IA3 | 0.871865 | 0.871858 |
+| Amazon Polarity | LayerNorm + classifier | 0.882765 | 0.882676 |
+
+## Main reproducibility result
+
+Original and clean retraining predictions were compared on all official test examples.
+
+- Eight model-dataset combinations
+- 1,630,400 model-example predictions compared
+- 100% prediction agreement
+- Zero prediction disagreements
+- Final artifact audit: 175 checks passed, zero failed
+
+This demonstrates exact agreement under the same tested environment, seed and model revision. It does not measure variation across independent random seeds.
+
+## Important methodological distinctions
+
+1. The IA3 implementation uses key/value scaling only. This matches the paper's reported parameter counts, while the paper's prose also describes feed-forward scaling.
+2. The method labelled ReFT in the target paper is reconstructed as LayerNorm plus classifier tuning. This is not genuine representation-level ReFT.
+3. The paper does not fully specify its validation-set construction. This reproduction uses 200 held-out validation examples per dataset.
+4. Full fine-tuning results differ substantially from the paper's reported values. These discrepancies are retained and discussed rather than tuned away.
+
+See `docs/METHODOLOGY_AND_DEVIATIONS.md`.
+
+## Repository structure
+
+```text
+.
+├── notebooks/
+│   ├── 01_peft_reproduction.ipynb
+│   └── 02_final_reproducibility_audit.ipynb
+├── configs/
+│   ├── experiment_config.json
+│   └── sampling_manifest.json
+├── results/
+│   ├── original_test_metrics.csv
+│   ├── clean_test_metrics.csv
+│   ├── paper_comparison.csv
+│   ├── paired_model_comparisons.csv
+│   ├── bootstrap_model_metrics_95ci.csv
+│   └── prediction_reproducibility.csv
+├── audit/
+├── docs/
+└── environment/
+```
+
+## Datasets
 
 - AG News: https://huggingface.co/datasets/fancyzhx/ag_news
 - Amazon Polarity: https://huggingface.co/datasets/fancyzhx/amazon_polarity
 
-Load with Hugging Face Datasets:
-```python
-from datasets import load_dataset
-ag_news = load_dataset("fancyzhx/ag_news")
-amazon = load_dataset("fancyzhx/amazon_polarity")
-```
+Raw dataset files, tokenized caches, model checkpoints and full per-example prediction files are not included. Use the sampling manifest and notebooks to reconstruct the experiment.
 
-Do not upload the full datasets to this Git repository. Store only scripts, metadata, sample indices, and hashes where licensing and privacy permit.
+## Reproduction environment
 
-## Core paper library
+The recorded environment used Python 3.13, PyTorch 2.14.1, Transformers 5.22.1, PEFT 0.21.2, Datasets 4.8.5 and a Tesla T4 GPU.
 
-See [`docs/READING_LIST.md`](docs/READING_LIST.md).
+See `environment/experiment_environment.json`.
 
-## Project status
+## Funding and competing interests
 
-- [x] Target-paper methodological audit completed before coding
-- [ ] Protocol and ambiguity decisions frozen
-- [ ] Dataset inspection and sample-index export
-- [ ] Full fine-tuning baseline
-- [ ] LoRA
-- [ ] IA³
-- [ ] LayerNorm + classifier tuning (paper-labelled ReFT)
-- [ ] Faithful comparison complete
-- [ ] Genuine ReFT/LoReFT extension
-- [ ] Multi-seed and sample-size experiments
-- [ ] Final report and release
+Funding: Self-funded by the author. No external grant or institutional financial support was received.
 
-## Suggested execution environment
+Conflict of Interest: The author declares no competing interests.
 
-Google Colab Free. GPU allocation is not guaranteed. The notebooks must save checkpoints and logs to Google Drive so runs can resume after runtime disconnection.
+## License
 
-## Repository layout
-
-```text
-.
-├── configs/
-├── data/
-│   └── README.md
-├── docs/
-├── notebooks/
-├── results/
-│   ├── figures/
-│   └── experiment_logs/
-├── src/
-│   ├── data/
-│   ├── evaluation/
-│   ├── models/
-│   └── training/
-├── tests/
-├── .gitignore
-├── CITATION.cff
-├── LICENSE
-├── requirements.txt
-└── README.md
-```
-
-## Reproducibility rules
-
-1. Never inspect or tune against the official test split.
-2. Save selected training row IDs/indices and their labels.
-3. Record package versions, Python version, GPU model, CUDA version, and run timestamp.
-4. Report accuracy and macro-F1; also report trainable parameter count, peak allocated/reserved GPU memory, and wall-clock time.
-5. Report every seed. Do not report only the best seed.
-6. Keep faithful reproduction and extension results in separate tables.
-7. Never label LayerNorm-only tuning as genuine ReFT.
-
-## Getting started
-
-1. Read `docs/READING_LIST.md`.
-2. Read `docs/METHODOLOGY_PROTOCOL.md` and resolve its open decisions.
-3. Open `notebooks/00_environment_and_data_audit.ipynb` in Colab (create the notebook from the corresponding `.py` script or add notebooks during implementation).
-4. Install dependencies from `requirements.txt`, then record the actual runtime environment.
+Code is released under the MIT License. Dataset terms remain those of their respective providers.

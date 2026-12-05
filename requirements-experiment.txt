@@ -1,0 +1,12 @@
+# Recorded experiment dependencies.
+# Colab's CUDA-enabled PyTorch build may be preinstalled.
+# Check the environment record before replacing the runtime build.
+
+transformers==5.22.1
+peft==0.21.2
+datasets==4.8.5
+accelerate==1.15.0
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas==2.2.3
+scipy

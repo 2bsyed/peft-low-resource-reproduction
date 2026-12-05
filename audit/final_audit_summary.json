@@ -1,0 +1,27 @@
+{
+  "audit_name": "Final Artifact Integrity and Provenance Audit",
+  "audit_status": "PASS",
+  "timestamp_utc": "2026-11-23T18:27:13.790689+00:00",
+  "datasets": [
+    "ag_news",
+    "amazon_polarity"
+  ],
+  "methods": [
+    "full",
+    "lora",
+    "ia3",
+    "layernorm_head"
+  ],
+  "training_runs_expected": 16,
+  "training_runs_inventory_count": 16,
+  "evaluation_pairs_expected": 8,
+  "evaluation_pairs_verified": 8,
+  "exact_prediction_reproducibility": true,
+  "all_raw_test_labels_verified": true,
+  "all_saved_metrics_verified": true,
+  "checksum_files": 147,
+  "checks_passed": 175,
+  "checks_failed": 0,
+  "checksum_manifest": "/content/drive/MyDrive/PEFT Reproduction/Artifacts/clean_reproduction_v1/reproduction_audit/final_artifact_audit/artifact_sha256_manifest.csv",
+  "audit_checks": "/content/drive/MyDrive/PEFT Reproduction/Artifacts/clean_reproduction_v1/reproduction_audit/final_artifact_audit/final_audit_checks.csv"
+}

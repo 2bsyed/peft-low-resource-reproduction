@@ -1,0 +1,9 @@
+dataset,method,trainable_parameters
+ag_news,full,66956548
+ag_news,lora,741124
+ag_news,ia3,602884
+ag_news,layernorm_head,21508
+amazon_polarity,full,66955010
+amazon_polarity,lora,739586
+amazon_polarity,ia3,601346
+amazon_polarity,layernorm_head,19970

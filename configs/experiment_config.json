@@ -1,0 +1,32 @@
+{
+  "model": "distilbert/distilbert-base-uncased",
+  "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "seed": 42,
+  "max_length": 128,
+  "epochs": 5,
+  "batch_size": 16,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0,
+  "precision": "FP32",
+  "datasets": {
+    "ag_news": {
+      "train_examples": 1000,
+      "validation_examples": 200,
+      "official_test_examples": 7600,
+      "sampling": "Stratified"
+    },
+    "amazon_polarity": {
+      "train_examples": 1000,
+      "validation_examples": 200,
+      "official_test_examples": 400000,
+      "sampling": "Random"
+    }
+  },
+  "methods": [
+    "full",
+    "lora",
+    "ia3_kv_only",
+    "layernorm_plus_classifier"
+  ]
+}
