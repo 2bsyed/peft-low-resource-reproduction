@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this reproduction software, please cite this repository and the associated research report when available."
+message: "If you use this reproduction software, please cite this versioned release and the associated research report when available."
 title: "PEFT for Low-Resource Text Classification: Independent Reproduction"
 type: software
 authors:
@@ -9,5 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-2231-3484"
     affiliation: "Independent Researcher, Khulna, Bangladesh"
 repository-code: "https://github.com/2bsyed/peft-low-resource-reproduction"
+doi: "10.5281/zenodo.25154272"
+version: "1.0.0"
+date-released: 2026-12-13
 license: MIT
-date-released: 2026-12-03
