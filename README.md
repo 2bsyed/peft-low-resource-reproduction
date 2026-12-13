@@ -15,9 +15,9 @@ https://doi.org/10.3389/fdata.2025.1677331
 
 ## Project status
 
-The eight original experiments, eight clean retraining runs, official test evaluations, paired statistical analysis and final artifact audit are complete.
+The manuscript is a separate research output and is not represented as a peer-reviewed publication by this software archive.
 
-The manuscript is a reproduction study draft. This repository is not a claim of peer-reviewed publication. No DOI has yet been assigned to this reproduction.
+The v1.0.0 software release is archived on Zenodo with a version-specific DOI: [10.5281/zenodo.25154272](https://doi.org/10.5281/zenodo.25154272). This DOI identifies the software release, not the research manuscript.
 
 ## Main results
 
@@ -31,6 +31,12 @@ The manuscript is a reproduction study draft. This repository is not a claim of 
 | Amazon Polarity | LoRA | 0.908508 | 0.908507 |
 | Amazon Polarity | IA3 | 0.871865 | 0.871858 |
 | Amazon Polarity | LayerNorm + classifier | 0.882765 | 0.882676 |
+
+## Cite this software release
+
+Fiaz, S. A. (2026). *PEFT for Low-Resource Text Classification: Independent Reproduction* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25154272
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25154272.svg)](https://doi.org/10.5281/zenodo.25154272)
 
 ## Main reproducibility result
 
